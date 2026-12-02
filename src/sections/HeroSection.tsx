@@ -7,7 +7,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
-  const { ref, isInView } = useScrollAnimation();
+  const { ref, isInView } = useScrollAnimation<HTMLDivElement>();
   const { content, loading } = useCMSContent("hero");
 
   useEffect(() => {
