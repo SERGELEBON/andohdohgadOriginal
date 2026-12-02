@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { uploadMediaImage } from '@/lib/supabase/mediaUpload';
 import { supabase } from '@/lib/supabase/supabaseClient';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/layout/AdminLayout';
@@ -131,19 +132,9 @@ export default function Settings() {
     setError('');
 
     try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${user?.id}-${Date.now()}.${fileExt}`;
-      const filePath = `avatars/${fileName}`;
+      const publicUrl = await uploadMediaImage('avatars', user?.id || 'admin', file);
 
-      const { error: uploadError } = await supabase.storage
-        .from('public')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data } = supabase.storage.from('public').getPublicUrl(filePath);
-
-      setForm({ ...form, avatar_url: data.publicUrl });
+      setForm({ ...form, avatar_url: publicUrl });
     } catch (error: any) {
       setError(error.message);
     } finally {
@@ -348,7 +339,7 @@ export default function Settings() {
                   Changer la photo
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={handleAvatarUpload}
                     className="hidden"
                   />

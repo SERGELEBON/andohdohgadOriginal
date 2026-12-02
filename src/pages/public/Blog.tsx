@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Clock, Send } from "lucide-react";
+import { Clock } from "lucide-react";
+import SocialLinks from "@/components/layout/SocialLinks";
 import PageHeader from "@/components/layout/PageHeader";
 import { supabase } from "@/lib/supabase/supabaseClient";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -169,22 +170,17 @@ export default function Blog() {
 
             {/* Sidebar */}
             <aside className="space-y-6">
-              {/* Newsletter */}
+              {/* Suivre nos publications (l'ancien formulaire newsletter n'enregistrait rien) */}
               <div className="bg-white rounded-xl p-6 shadow-card">
-                <h4 className="font-body font-semibold text-dark mb-2">Newsletter</h4>
+                <h4 className="font-body font-semibold text-dark mb-2">Suivez nos publications</h4>
                 <p className="text-body text-sm mb-4">
-                  Recevez nos derniers articles directement dans votre boîte mail.
+                  Nos nouveaux articles et conseils sont partagés sur nos réseaux. Rejoignez notre chaîne WhatsApp pour être alerté.
                 </p>
-                <div className="flex gap-2">
-                  <input
-                    type="email"
-                    placeholder="Votre email"
-                    className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-primary"
-                  />
-                  <button className="btn-primary px-3 py-2">
-                    <Send className="w-4 h-4" />
-                  </button>
-                </div>
+                <SocialLinks
+                  className="flex flex-wrap items-center gap-3"
+                  linkClassName="w-9 h-9 rounded-full border border-primary/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-all duration-300 group"
+                  iconClassName="w-4 h-4 text-primary group-hover:text-white"
+                />
               </div>
 
               {/* Recent articles */}

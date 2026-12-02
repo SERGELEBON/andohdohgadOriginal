@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { uploadMediaImage, MEDIA_TYPES } from "@/lib/supabase/mediaUpload";
 import { Save, Eye, Image as ImageIcon, Type, Settings, Upload } from "lucide-react";
 import AdminLayout from "@/components/layout/AdminLayout";
 import { supabase } from "@/lib/supabase/supabaseClient";
@@ -55,19 +56,9 @@ export default function CMSEditor() {
   const handleImageUpload = async (imageKey: string, file: File) => {
     setUploading(imageKey);
     try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${activeSection}-${imageKey}-${Date.now()}.${fileExt}`;
-      const filePath = `images/${fileName}`;
+      const publicUrl = await uploadMediaImage('cms', `${activeSection}-${imageKey}`, file);
 
-      const { error: uploadError } = await supabase.storage
-        .from('public')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data } = supabase.storage.from('public').getPublicUrl(filePath);
-      
-      setImages(prev => ({ ...prev, [imageKey]: data.publicUrl }));
+      setImages(prev => ({ ...prev, [imageKey]: publicUrl }));
       setMessage(`✅ Image "${imageKey}" uploadée !`);
       setTimeout(() => setMessage(""), 3000);
     } catch (error: any) {
@@ -209,6 +200,7 @@ export default function CMSEditor() {
           <a
             href="/"
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
           >
             <Eye className="w-4 h-4" />
@@ -306,8 +298,8 @@ export default function CMSEditor() {
                       <div className="flex gap-2">
                         <input
                           type="file"
-                          accept="image/*"
-                          ref={(el) => fileInputRefs.current[key] = el}
+                          accept={MEDIA_TYPES.join(",")}
+                          ref={(el) => { fileInputRefs.current[key] = el; }}
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (file) handleImageUpload(key, file);

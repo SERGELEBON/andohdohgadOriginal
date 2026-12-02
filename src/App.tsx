@@ -24,6 +24,7 @@ import NotFound from "@/pages/public/NotFound";
 
 // Espace admin et authentification : chargés à la demande, seulement quand on les ouvre.
 // Les visiteurs du site public ne téléchargent plus le code de l'admin.
+const ArcheComptaPage = lazy(() => import("@/pages/public/ArcheCompta"));
 const Login = lazy(() => import("@/pages/admin/Login"));
 const ForgotPassword = lazy(() => import("@/pages/auth/ForgotPassword"));
 const ResetPassword = lazy(() => import("@/pages/auth/ResetPassword"));
@@ -106,6 +107,7 @@ function App() {
         <Route path="/services" element={<Layout><Services /></Layout>} />
         <Route path="/services/:slug" element={<Layout><ServiceDetail /></Layout>} />
         <Route path="/solutions" element={<Layout><SolutionsPage /></Layout>} />
+        <Route path="/solutions/archecompta" element={<Layout><ArcheComptaPage /></Layout>} />
         <Route path="/documentation" element={<Layout><Documentation /></Layout>} />
         <Route path="/blog" element={<Layout><Blog /></Layout>} />
         <Route path="/blog/:slug" element={<Layout><BlogPost /></Layout>} />
@@ -178,11 +180,12 @@ function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/admin/surveys" element={
+        <Route path="/admin/demandes-service" element={
           <ProtectedRoute allowedRoles="admin">
             <SurveysAdmin />
           </ProtectedRoute>
         } />
+        <Route path="/admin/surveys" element={<Navigate to="/admin/demandes-service" replace />} />
 
         <Route path="/admin/settings" element={
           <ProtectedRoute allowedRoles="admin">

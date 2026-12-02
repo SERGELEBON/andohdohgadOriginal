@@ -5,7 +5,7 @@ export interface Document {
   id: string;
   doc_type: 'guides' | 'fiscaux' | 'modeles' | 'notes';
   price: number;
-  file_url: string | null;
+  file_url?: string | null; // admin uniquement
   file_name: string | null;
   file_size: number | null;
   download_count: number;
@@ -38,8 +38,9 @@ export function useDocuments(language: string = 'fr') {
 
       const { data, error: fetchError } = await supabase
         .from('documentation')
+        // Colonnes explicites : l'emplacement du fichier (file_url) n'est jamais envoyé au visiteur
         .select(`
-          *,
+          id, doc_type, price, file_name, file_size, download_count, purchase_count, status, created_at, updated_at,
           translations:documentation_translations(language, title, description)
         `)
         .eq('status', 'active')
@@ -100,7 +101,7 @@ export function useAdminDocuments() {
     file_url?: string;
     file_name?: string;
     file_size?: number;
-  }, translations: DocumentTranslation[]) => {
+  }, translations: Omit<DocumentTranslation, 'doc_id'>[]) => {
     try {
       // 1. Créer le document
       const { data: doc, error: docError } = await supabase
@@ -134,7 +135,7 @@ export function useAdminDocuments() {
   const updateDocument = async (
     id: string,
     documentData: Partial<Document>,
-    translations?: DocumentTranslation[]
+    translations?: Omit<DocumentTranslation, 'doc_id'>[]
   ) => {
     try {
       // 1. Mettre à jour le document
