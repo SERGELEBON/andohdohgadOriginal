@@ -16,7 +16,11 @@
     },
     "/solutions": {
       "title": "Solutions digitales & ERP — Andoh & Dohgad Consulting",
-      "description": "Nos solutions de gestion : comptabilité, paie, RH et gestion commerciale dans un espace sécurisé. ERP bientôt disponible."
+      "description": "Nos solutions de gestion : comptabilité, paie, RH et gestion commerciale dans un espace sécurisé. Découvrez ArcheCompta, notre ERP comptable."
+    },
+    "/solutions/archecompta": {
+      "title": "ArcheCompta — Archivage et comptabilité en ligne | Andoh & Dohgad",
+      "description": "ArcheCompta : archivage probant 12 ans, OCR, intégration FNE (DGI) et SYSCOHADA. La comptabilité de votre entreprise, sécurisée et accessible sur web et mobile."
     },
     "/documentation": {
       "title": "Documentation & ressources — Andoh & Dohgad Consulting",

@@ -28,7 +28,13 @@ const SUBJECTS: Record<string, string> = {
   hr: "Service RH",
   coworking: "Co-working",
   erp: "Lancement de l'ERP Andoh & Dohgad",
+  archecompta: "Démo ArcheCompta",
   other: "Autre",
+};
+
+const PRESET_MESSAGES: Record<string, string> = {
+  erp: "Bonjour, je souhaite être informé(e) du lancement de l'ERP Andoh & Dohgad.",
+  archecompta: "Bonjour, je souhaite une démonstration d'ArcheCompta pour mon entreprise.",
 };
 
 function ContactForm() {
@@ -39,8 +45,9 @@ function ContactForm() {
   const presetSubject = searchParams.get("sujet");
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: presetSubject === "erp"
-      ? { subject: "erp", message: "Bonjour, je souhaite être informé(e) du lancement de l'ERP Andoh & Dohgad." }
+    // Seules les valeurs connues sont reprises (le paramètre d'URL n'est jamais injecté tel quel)
+    defaultValues: presetSubject && PRESET_MESSAGES[presetSubject]
+      ? { subject: presetSubject, message: PRESET_MESSAGES[presetSubject] }
       : undefined,
   });
 
