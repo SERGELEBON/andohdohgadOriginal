@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
 import SectionTitle from "@/components/ui/SectionTitle";
 import CTABanner from "@/sections/CTABanner";
@@ -49,22 +49,34 @@ function ERPTeaser() {
   return (
     <section className="section-padding bg-offwhite" ref={ref}>
       <div className="container-lg">
-        <div className="rounded-2xl overflow-hidden" style={{ background: "linear-gradient(135deg, #5C0F8B 0%, #3D0A5E 100%)" }}>
+        {/* Toute la carte est cliquable et mène à la page ArcheCompta */}
+        <Link
+          to="/solutions/archecompta"
+          aria-label="ERP ArcheCompta : découvrir la solution"
+          className="group block rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-accent"
+          style={{ background: "linear-gradient(135deg, #5C0F8B 0%, #3D0A5E 100%)" }}
+        >
           <div className="grid lg:grid-cols-[60%_40%] gap-8 items-center">
             <div className={`p-8 lg:p-12 transition-all duration-700 ${isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
-              <span className="inline-block px-3 py-1 bg-accent/20 text-accent text-xs font-semibold rounded-full mb-4 uppercase tracking-wider">Projet en développement</span>
-              <h3 className="font-display text-2xl lg:text-3xl font-bold text-white mb-4">ERP Andoh & Dohgad — Bientôt disponible</h3>
+              <span className="inline-flex items-center gap-2 px-3 py-1 bg-accent/20 text-accent text-xs font-semibold rounded-full mb-4 uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                ERP · Disponible
+              </span>
+              <h3 className="font-display text-2xl lg:text-3xl font-bold text-white mb-4">ArcheCompta — l'ERP comptable d'Andoh & Dohgad</h3>
               <p className="text-white/80 text-sm lg:text-base leading-relaxed mb-6">
-                Nous développons un ERP complet intégré comptabilité, paie, RH, gestion commerciale et reporting. Une solution 100% adaptée aux réalités des entreprises africaines.
+                La comptabilité de votre entreprise, archivée, sécurisée et toujours accessible : archivage probant 12 ans,
+                OCR, intégration FNE (DGI) et collaboration avec votre expert-comptable, sur web et mobile.
               </p>
-              <p className="text-accent font-medium text-sm mb-6">Comptabilité &middot; Paie &middot; RH &middot; Gestion commerciale &middot; Reporting</p>
-              <Link to="/contact?sujet=erp" className="btn-outline text-sm inline-block">Être informé du lancement</Link>
+              <p className="text-accent font-medium text-sm mb-6">Archivage &middot; OCR &middot; FNE &middot; SYSCOHADA &middot; Reporting</p>
+              <span className="btn-outline text-sm inline-flex gap-2 group-hover:bg-white group-hover:text-primary">
+                Découvrir ArcheCompta <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </div>
             <div className={`p-6 lg:p-8 transition-all duration-700 delay-200 ${isInView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}>
-              <img src="/images/erp-mockup.jpg" alt="ERP Dashboard" className="rounded-xl shadow-2xl w-full" />
+              <img src="/images/erp-mockup.jpg" alt="" loading="lazy" className="rounded-xl shadow-2xl w-full" />
             </div>
           </div>
-        </div>
+        </Link>
       </div>
     </section>
   );
