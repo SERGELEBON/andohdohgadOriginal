@@ -96,7 +96,7 @@ export default function UsersAdmin() {
       return;
     }
 
-    if (!(await confirm({ title: 'Supprimer cet utilisateur ?', description: `Le profil de ${userEmail} sera supprimé définitivement.`, confirmLabel: 'Supprimer', destructive: true }))) return;
+    if (!(await confirm({ title: 'Supprimer cet utilisateur ?', description: `Le profil de ${userEmail} sera supprimé : la personne perd immédiatement tout accès à l'administration. Pour supprimer aussi son compte de connexion : Supabase → Authentication → Users.`, confirmLabel: 'Supprimer', destructive: true }))) return;
 
     try {
       const { error } = await supabase
@@ -144,7 +144,7 @@ export default function UsersAdmin() {
             className="btn-primary flex items-center gap-2"
           >
             <UserPlus className="w-5 h-5" />
-            Créer un utilisateur
+            Ajouter un utilisateur
           </button>
         </div>
 
