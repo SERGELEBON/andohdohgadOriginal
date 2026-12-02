@@ -97,8 +97,8 @@ export default function DocumentForm({ document, onSubmit, onCancel }: DocumentF
 
     setSubmitting(true);
 
-    const translations = [
-      { language: 'fr' as const, title: titleFr, description: descFr },
+    const translations: { language: 'fr' | 'en' | 'es'; title: string; description: string }[] = [
+      { language: 'fr', title: titleFr, description: descFr },
     ];
 
     if (titleEn && descEn) {

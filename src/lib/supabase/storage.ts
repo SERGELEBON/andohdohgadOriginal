@@ -1,6 +1,8 @@
 import { supabase } from './supabaseClient';
 
-const BUCKET_NAME = 'documents';
+// Bucket privé créé par la migration 20260706000010 (le bucket « documents » n'existe pas)
+const BUCKET_NAME = 'documentation';
+const FOLDER = 'documents';
 
 export interface UploadResult {
   success: boolean;
@@ -16,9 +18,9 @@ export interface UploadResult {
 export async function uploadDocument(file: File): Promise<UploadResult> {
   try {
     // Générer un nom de fichier unique
-    const fileExt = file.name.split('.').pop();
+    const fileExt = (file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '');
     const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-    const filePath = `${fileName}`;
+    const filePath = `${FOLDER}/${fileName}`;
 
     // Upload du fichier
     const { data, error } = await supabase.storage

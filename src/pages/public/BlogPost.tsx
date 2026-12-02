@@ -50,6 +50,8 @@ function renderInline(text: string): ReactNode[] {
     if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (/^\*[^*]+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    // Liens autorisés : http(s), mailto, tel et liens internes (jamais javascript: / data:)
+    if (link && !/^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(link[2].trim())) return link[1];
     if (link) {
       return (
         <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-primary underline">

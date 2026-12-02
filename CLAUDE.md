@@ -9,7 +9,7 @@ This is the **Andoh & Dohgad Consulting** website - a professional consulting fi
 - Supabase CMS integration for dynamic content management
 - Form management with react-hook-form, Zod validation, and EmailJS integration
 - shadcn/ui component library with custom extensions
-- Payment integration: Stripe, Orange Money, MTN Mobile Money
+- Payment: via WhatsApp (no online payment module in the code)
 
 **Key Dependencies**:
 - React 19.2 + React Router 7
@@ -30,7 +30,8 @@ This is the **Andoh & Dohgad Consulting** website - a professional consulting fi
 ### Development
 ```bash
 npm run dev        # Start dev server on port 3000
-npm run build      # TypeScript check + production build (with increased memory: 2GB)
+npm run build      # Production build (vite only, no type check)
+npm run typecheck  # TypeScript check (run before every PR)
 npm run preview    # Preview production build
 npm run lint       # Run ESLint
 ```
@@ -46,12 +47,11 @@ npm run lint       # Run ESLint
 
 ### Environment Setup
 - Copy `.env.example` to `.env.local` and configure required values
-- Required services: Supabase (database/auth), EmailJS (contact forms), Stripe (payments)
-- Optional: Orange Money, MTN Mobile Money, reCAPTCHA
+- Required services: Supabase (database/auth/storage), EmailJS (service-request notifications)
 
 ### Important Notes
 - Dev server runs on port 3000 (configured in vite.config.ts)
-- Always run `npm run build` before deployment to catch TypeScript errors
+- Always run `npm run typecheck` and `npm run build` before a PR (the build alone does not catch TypeScript errors)
 - Build uses increased memory allocation (2GB) to handle large bundle
 - If dependencies are not installed, run `npm install` first
 
@@ -128,22 +128,12 @@ All 5 forms follow the same pattern:
 
 Forms: Appointment, Contact, Co-working Registration, Surveys (5 types), Documentation Purchase Modal
 
-### Payment Integration
+### Payment
 
-**Stripe** (`src/lib/stripe/`)
-- Used for international card payments
-- Configuration via `VITE_STRIPE_PUBLIC_KEY` (client) and `STRIPE_SECRET_KEY` (server)
-- Webhook secret for payment verification: `STRIPE_WEBHOOK_SECRET`
-
-**Orange Money** (`src/lib/mobile-money/`)
-- West African mobile payment provider
-- API credentials: `ORANGE_MONEY_MERCHANT_KEY`, `ORANGE_MONEY_API_KEY`
-- Base URL: `https://api.orange.com/orange-money-webpay/`
-
-**MTN Mobile Money** (`src/lib/mobile-money/`)
-- Alternative mobile payment provider
-- API credentials: `MTN_MOMO_SUBSCRIPTION_KEY`, `MTN_MOMO_API_USER`, `MTN_MOMO_API_KEY`
-- Base URL: `https://sandbox.momodeveloper.mtn.com/` (use production URL for live)
+There is no online payment module. Documentation purchases are handled through WhatsApp:
+the customer sends the request, the admin records the purchase and sends the file.
+Never put a payment secret (or the Supabase service_role key) in a `VITE_*` variable:
+everything under `VITE_` is shipped to the browser.
 
 ### Supabase Integration
 
@@ -291,8 +281,6 @@ src/
 - Environment variables required:
   - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Supabase)
   - `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` (EmailJS)
-  - `VITE_STRIPE_PUBLIC_KEY` (Stripe payments)
-  - Optional: Orange Money, MTN MoMo, reCAPTCHA keys
 - Manual chunk splitting configured for optimal bundle sizes:
   - `react-vendor`: React core libraries
   - `ui-vendor`: Radix UI components
